@@ -15,8 +15,14 @@ class LoginPage {
 
   // Enter credentials and click login
   async login(user, pass) {
-    await this.username.fill(user);
-    await this.password.fill(pass);
+   // Type slowly so the username is visible
+    await this.username.pressSequentially(user, { delay: 200 });
+
+    // Type slowly so the password is visible
+    await this.password.pressSequentially(pass, { delay: 200 });
+
+    // Wait 2 seconds before clicking Login
+    await this.page.waitForTimeout(2000);
     await this.loginButton.click();
   }
 }

@@ -7,9 +7,11 @@ module.exports = defineConfig({
   testDir: './tests',
   reporter: 'html',
 
-  use: {
+ use: {
     baseURL: process.env.BASE_URL,
     headless: false,
+    // Slow down each action by 2 seconds
+    launchOptions: { slowMo: 2000 },
   },
 
   projects: [
